@@ -25,6 +25,21 @@ function drawTapes() {
 drawTapes();
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawTapes, 150); });
 
+// Logo wink: plays once each time the letter comes into view (still image with reduced motion).
+const wink = document.querySelector('.letter__mark[data-anim]');
+if (wink && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const still = wink.getAttribute('src'); let data = null, url = null, n = 0;
+  const load = () => data || (data = fetch(wink.dataset.anim).then(r => r.ok ? r.blob() : null).catch(() => null));
+  new IntersectionObserver(async ([e]) => {
+    if (e.isIntersecting) {
+      const b = await load();
+      if (url && url.startsWith('blob:')) URL.revokeObjectURL(url);
+      // a new address starts the animation from the first frame (file opened from disk: no fetch, so a new query)
+      url = b ? URL.createObjectURL(b) : wink.dataset.anim + '?' + (++n); wink.src = url;
+    } else if (url) { wink.src = still; if (url.startsWith('blob:')) URL.revokeObjectURL(url); url = null; }
+  }, {threshold: 0.6}).observe(wink);
+}
+
 // Header line once the page has scrolled.
 const nav = document.querySelector('.nav');
 const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
