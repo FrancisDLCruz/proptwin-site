@@ -2,24 +2,227 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PropTwin</title>
-<style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;background:#0e1014;color:#e7eaf0;
-    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:24px}
-  h1{font-size:2.4rem;margin:0 0 .3em;letter-spacing:.02em}
-  h1 span{color:#3fb8de}
-  p{color:#98a1b0;max-width:32em;line-height:1.5;margin:.4em 0}
-  a{display:inline-block;margin-top:1.4em;padding:.7em 1.4em;border-radius:10px;
-    background:#0b7fa5;color:#fff;text-decoration:none;font-weight:600}
-  a:hover{background:#1597c2}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PropTwin: fit 3D-printed armor to your body before you print it</title>
+<meta name="description" content="PropTwin is a Windows program for cosplayers and makers. It builds a 3D mannequin from your tape measurements and lets you put your STL armor, helmets and props on it before printing. 19 euro, one-time payment.">
+<link rel="canonical" href="https://proptwin.eu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PropTwin">
+<meta property="og:title" content="PropTwin: fit 3D-printed armor to your body before you print it">
+<meta property="og:description" content="A 3D mannequin built from your tape measurements. Load your STL files, put them on, check the size, then print. Windows 10 and 11, 19 euro.">
+<meta property="og:url" content="https://proptwin.eu/">
+<meta property="og:image" content="https://proptwin.eu/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The PropTwin mannequin, half in teal armor, half with a yellow tape measure, next to the words: Fit 3D-printed armor to your body before you print it. 19 euro, paid once.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="./img/hero.webp" imagesrcset="./img/hero-700.webp 520w, ./img/hero.webp 800w" imagesizes="(max-width: 860px) 80vw, 34vw">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <h1>Prop<span>Twin</span></h1>
-  <p>Build a 3D mannequin of your body and fit your print models to it before you print. For cosplayers and makers.</p>
-  <p>Coming soon.</p>
-  <a href="https://francisdelacruz999.gumroad.com/l/Proptwin">Get it on Gumroad</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="nav__logo" href="#top" aria-label="PropTwin, back to top">
+      <svg viewBox="0 0 1109 256" width="148" height="34" aria-hidden="true"><g transform="translate(6 0)"><path fill="#0B7FA5" fill-rule="evenodd" transform="translate(252 0) scale(-1 1)" d="M128 40H234L214.71 112H156V216H128ZM156 58H190L208 76Q204 95 178 95H156Z"/><path fill="#E4F32D" fill-rule="evenodd" transform="translate(4 0)" d="M128 40H234L214.71 112H156V216H128ZM156 56H208Q212 56 210 62L192.7 92Q190.5 96 186 96H156Z"/></g><g transform="translate(288 4)"><rect x="0" y="36" width="26" height="140" fill="#1597C2"/><path fill="#1597C2" fill-rule="evenodd" d="M0 36H96L73.5 120H0ZM26 58H52L70 76Q66 98 40 98H26Z"/><rect x="112" y="80" width="26" height="96" fill="#1597C2"/><path fill="#1597C2" d="M112 80L176 80L169.6 104L112 104Z"/><path fill="#1597C2" fill-rule="evenodd" d="M212 80H278V158L260 176H194V98ZM227 104H254V143L245 152H218V113Z"/><rect x="296" y="80" width="26" height="152" fill="#1597C2"/><path fill="#1597C2" fill-rule="evenodd" d="M296 80H380L354.3 176H296ZM322 102H336L354 120Q350 154 324 154H322Z"/><path fill="#E4F32D" d="M398 36H502L494 66H463V176H437V66H406Z"/><path fill="#E4F32D" d="M520 80L546 80L571.7 176L545.7 176Z"/><path fill="#E4F32D" d="M545.7 176L571.7 176L597.4 80L571.4 80Z"/><path fill="#E4F32D" d="M571.4 80L597.4 80L623.2 176L597.2 176Z"/><path fill="#E4F32D" d="M597.2 176L623.2 176L648.9 80L622.9 80Z"/><rect x="667" y="80" width="26" height="96" fill="#E4F32D"/><path fill="#E4F32D" d="M667 36L693 36L686 62L667 62Z"/><path fill="#E4F32D" d="M711 80H783L797 94V176H771V104H737V176H711Z"/></g></svg>
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Main">
+      <a href="#measure">Measure</a>
+      <a href="#bodies">Mannequin</a>
+      <a href="#fit">Fit</a>
+      <a href="#price">Price</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn--sm nav__buy" href="https://francisdelacruz999.gumroad.com/l/Proptwin">Buy PropTwin, 19&nbsp;€</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Open the menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="hero__note">For cosplayers and makers who print what they wear</p>
+      <h1 id="h1">Fit 3D-printed armor to your body before you print&nbsp;it</h1>
+      <p class="hero__lead">PropTwin builds a 3D mannequin from your tape measurements. Load your STL parts, put them on, and see whether the size is right while it still costs nothing to change.</p>
+      <div class="hero__actions">
+        <a class="btn" href="https://francisdelacruz999.gumroad.com/l/Proptwin">Buy PropTwin, 19&nbsp;€</a>
+        <a class="btn btn--ghost" href="#measure">See how it works</a>
+      </div>
+      <p class="hero__facts">One-time payment · Windows 10 and 11 · 7 languages</p>
+    </div>
+    <div class="hero__art">
+      <img src="./img/hero.webp" srcset="./img/hero-700.webp 520w, ./img/hero.webp 800w" sizes="(max-width: 860px) 80vw, 34vw" width="800" height="1586" alt="The PropTwin mannequin: on one half it wears teal sci-fi armor, a helmet with a yellow visor, a shoulder plate, a bracer and leg plates; the other half is bare, with a yellow tape measure around the chest, waist, arm and leg.">
+    </div>
+  </div>
+  <div class="tape tape--hero" data-tape data-from="80" aria-hidden="true"></div>
+</section>
+
+<section class="sec" id="measure" aria-labelledby="h-measure">
+  <div class="wrap split">
+    <div class="split__text">
+      <h2 id="h-measure">Start with a tailor's tape</h2>
+      <p class="lead">The guided setup asks for one measurement at a time and shows on the mannequin where the tape goes.</p>
+      <ol class="steps">
+        <li><b>Up to 20 measurements.</b> 19 for a male body, 20 for a female body, from height to ankle.</li>
+        <li><b>Gaps are filled in for you.</b> Leave a box empty and PropTwin uses an estimate based on the measurements you did enter. The more real ones you give, the closer the others get.</li>
+        <li><b>Centimeters or inches.</b> Switch whenever you like.</li>
+      </ol>
+    </div>
+    <figure class="shot shot--tall">
+      <img src="./img/app-guided-1200.webp" srcset="./img/app-guided-1200.webp 1200w, ./img/app-guided.webp 1920w" sizes="(max-width: 860px) 92vw, 56vw" width="1920" height="1200" loading="lazy" alt="PropTwin guided setup, step 7 of 20: Waist. A blue ring on the mannequin shows where to measure, and the box shows an estimate in gray until you type your own number.">
+    </figure>
+  </div>
+</section>
+
+<section class="sec sec--teal" id="bodies" aria-labelledby="h-bodies">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-bodies">A mannequin with your proportions</h2>
+      <p class="lead">Short or tall, slim or broad: the mannequin changes with every number you type. These four were made in PropTwin from example measurements.</p>
+    </div>
+    <div class="lineup">
+      <div class="lineup__rule" aria-hidden="true"></div>
+      <figure class="body" style="--top:17.7%">
+        <img src="./img/body-mika.webp" width="900" height="1500" loading="lazy" alt="Female mannequin, 160 cm tall.">
+        <figcaption><b>160 cm</b><span>chest 88 · waist 70 · hips 95</span></figcaption>
+      </figure>
+      <figure class="body" style="--top:8.9%">
+        <img src="./img/body-kai.webp" width="900" height="1500" loading="lazy" alt="Male mannequin, 178 cm tall.">
+        <figcaption><b>178 cm</b><span>chest 100 · waist 82 · hips 97</span></figcaption>
+      </figure>
+      <figure class="body" style="--top:11.1%">
+        <img src="./img/body-juno.webp" width="900" height="1500" loading="lazy" alt="Female mannequin, 174 cm tall, with a broad chest and hips.">
+        <figcaption><b>174 cm</b><span>chest 112 · waist 98 · hips 118</span></figcaption>
+      </figure>
+      <figure class="body" style="--top:5.1%">
+        <img src="./img/body-bruno.webp" width="900" height="1500" loading="lazy" alt="Male mannequin, 186 cm tall, heavy build.">
+        <figcaption><b>186 cm</b><span>chest 122 · waist 112 · hips 114</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fit" aria-labelledby="h-fit">
+  <div class="wrap">
+    <div class="head head--row">
+      <h2 id="h-fit">Put your STL files on it</h2>
+      <p class="lead">Load a helmet, a chest plate or a whole suit. Hook each part to a point on the body, then move, rotate and scale it until it sits where it should.</p>
+    </div>
+    <figure class="shot shot--wide">
+      <img src="./img/app-edit-1200.webp" srcset="./img/app-edit-1200.webp 1200w, ./img/app-edit.webp 1920w" sizes="(max-width: 1340px) 94vw, 1240px" width="1920" height="1200" loading="lazy" alt="PropTwin Edit tab: a mannequin wearing twelve sci-fi armor parts in teal, with a yellow visor. The parts list groups them by head, torso, arms and legs; the chest armor is selected, with its position, rotation and size in millimeters on the right.">
+    </figure>
+    <ul class="cols">
+      <li><b>Attach</b><span>Click a part, then a blue point on the body: chest, head, forearm and 27 more.</span></li>
+      <li><b>Adjust</b><span>Auto-fit gives a first size. Then fix it by hand, in millimeters if you want.</span></li>
+      <li><b>Join and mirror</b><span>Duplicate a bracer, mirror it for the other arm, join pieces that belong together.</span></li>
+      <li><b>Export</b><span>Save the parts as STL, one by one or as a single file, ready for your slicer.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--panel" id="specs" aria-labelledby="h-specs">
+  <div class="wrap split split--specs">
+    <div class="split__text">
+      <h2 id="h-specs">What you get for 19&nbsp;€</h2>
+      <p class="lead">A Windows program you install once. No account, no subscription.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Body</dt><dd>Male or female mannequin from up to 20 measurements</dd></div>
+      <div><dt>Parts</dt><dd>Imports STL, exports STL</dd></div>
+      <div><dt>Projects</dt><dd>Saved as .twin files, parts included</dd></div>
+      <div><dt>Avatars</dt><dd>Keep yours and your friends' in a library, share them as .av files</dd></div>
+      <div><dt>Languages</dt><dd>English, Italian, French, German, Spanish, Portuguese, Japanese</dd></div>
+      <div><dt>System</dt><dd>Windows 10 and 11, 64-bit</dd></div>
+      <div><dt>Internet</dt><dd>Needed to activate the key; then it works offline</dd></div>
+      <div><dt>License</dt><dd>One key per purchase, sent by email</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="story" aria-labelledby="h-story">
+  <div class="wrap letter">
+    <svg class="letter__mark" viewBox="18 36 224 184" aria-hidden="true"><path fill="#0B7FA5" fill-rule="evenodd" transform="translate(252 0) scale(-1 1)" d="M128 40H234L214.71 112H156V216H128ZM156 58H190L208 76Q204 95 178 95H156Z"/><path fill="#E4F32D" fill-rule="evenodd" transform="translate(4 0)" d="M128 40H234L214.71 112H156V216H128ZM156 56H208Q212 56 210 62L192.7 92Q190.5 96 186 96H156Z"/></svg>
+    <div class="letter__body">
+      <h2 id="h-story">Why I made PropTwin</h2>
+      <p>Hi, I'm Francis De La Cruz, a computer science student. My passion for cosplay and 3D printing started in my first year at university. I began like everyone else, with simple cosplays and YouTube tutorials, and my builds kept getting more complex, all the way to 3D-printed armor.</p>
+      <p>That's when I looked around. In my experience the software for printing a piece at the right size, without wasting whole spools of PLA, was scarce, dated, and had interfaces you had to study like an exam. So I made my own, by a cosplayer for cosplayers.</p>
+      <p>And since I know how tight a cosplay budget can be, I kept the price under what a good spool of PLA costs. I hope it helps. Tell me how it goes at <a href="mailto:feedback@proptwin.eu">feedback@proptwin.eu</a>.</p>
+      <p class="letter__sign">See you, spacecowboy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--lime" id="price" aria-labelledby="h-price">
+  <div class="wrap price">
+    <div class="price__text">
+      <h2 id="h-price">19&nbsp;€, paid once</h2>
+      <p class="lead">Less than a good spool of PLA. You pay on Gumroad, which handles the payment and VAT, and get your license key by email.</p>
+      <a class="btn btn--dark" href="https://francisdelacruz999.gumroad.com/l/Proptwin">Buy PropTwin, 19&nbsp;€</a>
+    </div>
+  </div>
+  <div class="tape tape--price" data-tape data-from="1" data-mark="19" aria-hidden="true"></div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap split split--faq">
+    <div class="split__text">
+      <h2 id="h-faq">Questions before you buy</h2>
+      <p class="lead">Something else? Write to <a href="mailto:feedback@proptwin.eu">feedback@proptwin.eu</a>.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How exact is the mannequin?</summary>
+        <p>It gives you a faithful idea of your size, good enough to tell whether a helmet will fit or a chest plate is too wide. It is not workshop precision: measure the real thing before you glue the last piece.</p>
+      </details>
+      <details>
+        <summary>Do I need to take all 20 measurements?</summary>
+        <p>No. Height alone already gives a mannequin; every box you leave empty uses an estimate for an average person with the measurements you entered. Take the ones that matter for your build: chest and shoulders for a cuirass, head for a helmet.</p>
+      </details>
+      <details>
+        <summary>Does PropTwin come with armor models?</summary>
+        <p>No. You bring your own STL files, bought, downloaded or designed by you. PropTwin puts them on your body, helps you size them and exports them for printing.</p>
+      </details>
+      <details>
+        <summary>Does it work on Mac or Linux?</summary>
+        <p>Not today. PropTwin runs on Windows 10 and 11, 64-bit.</p>
+      </details>
+      <details>
+        <summary>Does it need the internet?</summary>
+        <p>Only to activate your key the first time. After that it works offline. PropTwin checks the key again now and then when it's online; if it can't for more than 15 days, it asks you to connect once.</p>
+      </details>
+      <details>
+        <summary>Can I make a mannequin for a friend?</summary>
+        <p>Yes. Save as many avatars as you like in the library, each with its name, and export them as .av files to share.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <svg viewBox="18 36 224 184" width="40" height="33" aria-hidden="true"><path fill="#0B7FA5" fill-rule="evenodd" transform="translate(252 0) scale(-1 1)" d="M128 40H234L214.71 112H156V216H128ZM156 58H190L208 76Q204 95 178 95H156Z"/><path fill="#E4F32D" fill-rule="evenodd" transform="translate(4 0)" d="M128 40H234L214.71 112H156V216H128ZM156 56H208Q212 56 210 62L192.7 92Q190.5 96 186 96H156Z"/></svg>
+      <p>PropTwin, a Windows program by Francis De La Cruz.</p>
+    </div>
+    <ul class="foot__links">
+      <li><a href="https://francisdelacruz999.gumroad.com/l/Proptwin">Buy on Gumroad</a></li>
+      <li><a href="mailto:feedback@proptwin.eu">feedback@proptwin.eu</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="foot__legal">© 2026 Francis De La Cruz. This site sets no cookies and uses no analytics. Archivo typeface under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script src="./site.js" defer></script>
 </body>
 </html>
